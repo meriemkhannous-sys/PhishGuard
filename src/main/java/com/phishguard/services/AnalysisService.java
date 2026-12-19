@@ -1,4 +1,36 @@
-package com.phishguard.services;
+package com.phishguard.services.impl;
 
-public interface AnalysisService {
+import com.phishguard.models.AnalysisResult;
+import com.phishguard.models.Indicator;
+import com.phishguard.models.RiskLevel;
+import com.phishguard.services.AnalysisService;
+import com.phishguard.services.analysis.KeywordAnalyzer;
+import com.phishguard.services.analysis.UrlAnalyzer;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AnalysisServiceImpl implements AnalysisService {
+
+    private KeywordAnalyzer keywordAnalyzer = new KeywordAnalyzer();
+    private UrlAnalyzer urlAnalyzer = new UrlAnalyzer();
+
+    @Override
+    public AnalysisResult analyze(String email) {
+        List<Indicator> indicators = new ArrayList<>();
+        indicators.addAll(keywordAnalyzer.analyze(email));
+        indicators.addAll(urlAnalyzer.analyze(email));
+
+        int score = 0;
+        for (Indicator i : indicators) {
+            score += i.getWeight();
+        }
+        if (score > 100) score = 100;
+
+        RiskLevel level;
+        if (score < 30) level = RiskLevel.LOW;
+        else if (score < 60) level = RiskLevel.MEDIUM;
+        else level = RiskLevel.HIGH;
+
+        return new AnalysisResult(email, score, level, indicators);
+    }
 }
