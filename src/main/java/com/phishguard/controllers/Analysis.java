@@ -3,9 +3,11 @@ package com.phishguard.controllers;
 import com.phishguard.models.Indicator;
 import com.phishguard.services.analysis.KeywordAnalyzer;
 import com.phishguard.services.analysis.UrlAnalyzer;
+import com.phishguard.utils.SceneManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+
 
 public class Analysis {
 
@@ -17,6 +19,9 @@ public class Analysis {
     private ListView<String> indicatorsListView;
     private UrlAnalyzer urlAnalyzer = new UrlAnalyzer();
     private KeywordAnalyzer keywordAnalyzer = new KeywordAnalyzer();
+    public void retour(ActionEvent event) throws Exception {
+        SceneManager.switchTo("home");
+    }
 
     public void analyser(ActionEvent event) {
         String texte = emailTextArea.getText();

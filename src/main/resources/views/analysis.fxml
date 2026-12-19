@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
@@ -14,4 +15,5 @@
     <Button text="Analyser" onAction="#analyser"/>
     <Label fx:id="resultLabel"/>
     <ListView fx:id="indicatorsListView"/>
+    <Button text="Retour" onAction="#retour"/>
 </VBox>
