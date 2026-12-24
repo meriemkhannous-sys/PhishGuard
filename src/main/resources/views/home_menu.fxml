@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.phishguard.utils.SceneManager"
+      styleClass="card-row">
+
+    <VBox styleClass="panel" prefWidth="240" HBox.hgrow="ALWAYS">
+        <Label text="Email Analysis" styleClass="section-title"/>
+        <Label text="Paste an email and get its score, risk level and indicators." wrapText="true"/>
+        <Region VBox.vgrow="ALWAYS"/>
+        <Button text="Analyze an Email" onAction="#openAnalysis" styleClass="primary-button"/>
+    </VBox>
+
+    <VBox styleClass="panel" prefWidth="240" HBox.hgrow="ALWAYS">
+        <Label text="Reports" styleClass="section-title"/>
+        <Label text="Report an analyzed email to the administrators." wrapText="true"/>
+        <Region VBox.vgrow="ALWAYS"/>
+        <Button text="Report an Email" onAction="#openReports" styleClass="primary-button"/>
+    </VBox>
+
+    <VBox fx:id="adminCard" styleClass="panel" prefWidth="240" HBox.hgrow="ALWAYS">
+        <Label text="Administration" styleClass="section-title"/>
+        <Label text="Manage user accounts and process the submitted reports." wrapText="true"/>
+        <Region VBox.vgrow="ALWAYS"/>
+        <Button text="Open Administration" onAction="#openAdmin" styleClass="primary-button"/>
+    </VBox>
+</HBox>

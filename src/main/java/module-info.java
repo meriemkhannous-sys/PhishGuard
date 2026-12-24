@@ -7,5 +7,7 @@ module com.phishguard {
     exports com.phishguard;
 
     opens com.phishguard.controllers to javafx.fxml;
+    opens com.phishguard.utils to javafx.fxml;
+    opens com.phishguard.models to javafx.base;
     opens com.phishguard to javafx.fxml;
 }

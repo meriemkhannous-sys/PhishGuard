@@ -1,14 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.phishguard.controllers.home"
+            styleClass="app-root"
+            prefWidth="1000" prefHeight="660">
 
-</AnchorPane>
+    <stylesheets>
+        <URL value="@../css/style.css"/>
+        <URL value="@../css/app.css"/>
+    </stylesheets>
+
+    <left>
+        <fx:include source="sidebar.fxml"/>
+    </left>
+
+    <center>
+        <VBox styleClass="page-content">
+            <VBox styleClass="page-header">
+                <Label text="Home" styleClass="title"/>
+                <Label text="Check suspicious emails and report them to an administrator." styleClass="subtitle" wrapText="true"/>
+            </VBox>
+
+            <fx:include source="home_menu.fxml"/>
+
+            <VBox styleClass="panel">
+                <Label text="Understanding the risk level" styleClass="section-title"/>
+                <Label text="LOW: score from 0 to 29. Few or no suspicious keywords were found." wrapText="true"/>
+                <Label text="MEDIUM: score from 30 to 59. Check the sender before you reply or click." wrapText="true"/>
+                <Label text="HIGH: score from 60 to 100. Do not click any link or share any information." wrapText="true"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
