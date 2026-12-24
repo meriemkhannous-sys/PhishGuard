@@ -1,0 +1,43 @@
+
+.login-container {
+    -fx-background-color: #f4f4f4;
+    -fx-max-width: 420px;
+    -fx-padding: 35px;
+}
+
+.title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #243b55;
+}
+
+.subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #666666;
+}
+
+.label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #333333;
+}
+
+.text-field, .password-field {
+    -fx-pref-height: 38px;
+    -fx-font-size: 14px;
+}
+
+.primary-button {
+    -fx-background-color: #243b55;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-pref-height: 40px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #365675;
+}
+
+.message {
+    -fx-text-fill: #b22222;
+}
